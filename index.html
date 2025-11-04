@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft CoPilot 365 - Education Bootcamp Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:  #0c1434 ;
+                        padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background:  #273c9d ;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .controls {
+            padding: 15px 30px;
+            background: #fff;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .module {
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .module:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .module-header {
+            background:  #273c9d ;
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .module-header:hover {
+            opacity: 0.9;
+        }
+
+        .module-header h2 {
+            font-size: 1.5em;
+        }
+
+        .toggle-icon {
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .module-header.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .module-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+
+        .module-content.active {
+            max-height: 10000px;
+            transition: max-height 1s ease-in;
+        }
+
+        .section {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .prompt-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .prompt-item:hover {
+            background: #e9ecef;
+        }
+
+        .prompt-text {
+            margin-bottom: 10px;
+            color: #212529;
+            font-size: 15px;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .data-box {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .footer {
+            background: #212529;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .module-header h2 {
+                font-size: 1.2em;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+
+        .highlight {
+            background: yellow;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <div class="container">
+        <div class="header">
+            <h1> Microsoft CoPilot 365, Pro, & AI Agents</h1>
+            <p> Interactive Resource Guide-Bhavani Kola</p>
+            
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search prompts, modules, or topics...">
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="expandAll()">📂 Expand All Modules</button>
+            <button class="btn btn-secondary" onclick="collapseAll()">📁 Collapse All Modules</button>
+        </div>
+
+        <div class="content" id="mainContent">
+            
+            <!-- MODULE A -->
+            <div class="module" data-module="a">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h2>MODULE A - General CoPilot Capabilities</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    
+                    <div class="section">
+                        <h3 class="section-title">Conduct General Research</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">List the top 10 largest school districts in the US by enrollment in 2025 and show their student populations</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Put the results in a table</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Display the results in a bar chart</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Brainstorm Ideas</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">I work at a school district and want to improve student engagement using AI. What are the best use cases?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Creative Writing</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Write an email congratulating my colleague Maria for receiving the Teacher of the Year award</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Turn this into a poem</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Turn it into a LinkedIn post with hashtags</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Code Assistance</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Write a Python script to predict student performance using LSTM neural networks</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Convert this code into Java</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Creative Image Generation</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate an image of a futuristic classroom with students using technology</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Add more natural light to the space</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Financial Data Analysis</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Analyze this school's budget and identify potential funding gaps (attach "School_Budget.csv" file)</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                        <div class="note">📎 Remember to attach your School_Budget.csv file</div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Web Search</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Find the latest information about education technology grants available in the U.S. for February 2026</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Information Extraction & Research Assistance</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">What are the main initiatives outlined in this strategic plan? "Attach District-Strategic-Plan.pdf"</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                        <div class="note">📎 Attach your District-Strategic-Plan.pdf file</div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Advanced Reasoning - Budget Scenario</h3>
+                        
+                        <div class="data-box">
+<strong>Scenario:</strong> Scenario: Imagine a mid-sized regional university facing declining enrollment and reduced state appropriations. The university wants to maintain academic program quality, improve student retention and graduation rates, and manage its budget effectively over the next fiscal year.
+
+<strong>Data Provided:</strong>
+<p>Last 4 Semesters Enrollment: Fall 2023: 8,500 students, Spring 2024: 8,200 students, Fall 2024: 7,800 students, Spring 2025: 7,500 students</p>
+<p>Annual Operating Budget: $85M with projected 6% reduction next year due to declining state appropriations</p>
+<p>Operating Expenses: $21M per quarter</p>
+<p>Reserve Funds: $4.5M </p>
+<p>State Appropriations Growth Rate: -2% per year</p>
+<p>Competing Regional Universities: Growing enrollment by 3% each semester</p>
+<p>Potential Grant Opportunities: $1.2M in available federal research and Title III grants</p>
+<p>Possible Cost Reduction: 10% reduction in administrative overhead through process automation and shared services</p>
+
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Using this information, suggest the best strategic actions the university can take to maintain academic quality, stabilize enrollment, improve retention rates, and manage the budget effectively. Be concise and show me your reasoning.</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    
+
+                </div>
+            </div>
+
+            <!-- MODULE B -->
+            <div class="module" data-module="b">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h2>MODULE B - CoPilot & PowerPoint</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    
+                    <div class="section">
+                        <h3 class="section-title">Create Presentation from Scratch</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a presentation about professional development strategies for educators, including classroom technology integration and instructional design best practices</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Show the talking points on the bottom of the slide</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a presentation about digital literacy skills for high school students, including online safety and digital citizenship. Make the presentation geared towards Gen Z students with engaging and interactive features!</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Modify Text, Images, and Speaking Notes</h3>
+                        
+                        <div class="note">💡 Demonstration Tips: Show how to auto rewrite titles, condense bullet points, and integrate PowerPoint designer with CoPilot</div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Add an image of students collaborating in a modern classroom</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Add an appropriate image to this slide</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Translate the speaking notes on the bottom of the slides to Spanish</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Change the tone of the presentation to make it geared towards elementary school students</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Add a slide that shows effective strategies for differentiated instruction. Ground your research to trusted educational sources</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Create Presentations from PDFs and Word Documents</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a presentation from District-Annual-Report-2025.pdf</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a presentation from Student-Achievement-Data-Summary.docx</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Create Presentation from Template</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Using this template, create a presentation about social-emotional learning programs in 2025. Include factors that contribute to student well-being</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Summarize and Organize Existing PowerPoint Slides</h3>
+                        <div class="note">📎 Using "Sample-Curriculum-Deck.pptx"</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Summarize this presentation</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Show Key Slides on this Deck</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Organize this presentation</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Presentation Preparation & Delivery</h3>
+                        <div class="note">📎 Using "Sample-Curriculum-Deck.pptx"</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Add speaking notes to the slide or Tell me what to say on each slide</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What questions might parents or administrators ask about this presentation</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What content is missing from these slides?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">CoPilot PowerPoint Slides Coaching</h3>
+                        <div class="note">📎 Using "Sample-Curriculum-Deck.pptx"</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Tell me best practices for presenting this slide deck to school board members</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What are some common mistakes to avoid in presenting these slides?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">How can I make the presentation more engaging for educators?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE C -->
+            <div class="module" data-module="c">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h2>MODULE C - CoPilot & Word</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    
+                    <div class="section">
+                        <h3 class="section-title">Write Documents from Scratch</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Draft a report for school administration outlining a new initiative to improve student engagement through technology integration</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Make this more concise in one page only</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="data-box">
+Draft a report for school administration using this outline:
+
+• Objective: Enhance student engagement and learning outcomes through integrated technology solutions
+
+• Challenges: Address issues like digital divide, teacher training needs, and student technology literacy gaps
+
+• Initiative: Implement solutions such as 1:1 device programs, professional development for teachers, and adaptive learning platforms
+
+• Plan: Roll out in phases with pilot classrooms, ongoing teacher support, and data-driven progress monitoring
+
+• Impact: Measure success through student engagement metrics, academic performance data, and teacher feedback surveys
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Draft a report for school administration using this outline: [paste the outline above]</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="note">💡Note: You have the ability to discard, keep, regenerate, and highlight text to auto rewrite</div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Write Documents from Existing PDFs and PowerPoint Files</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Summarize the assessment data section in this report /District-Annual-Report.pdf</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Produce summary of /Professional-Development-Plan-2025-2027.pptx</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What are the key findings of this research paper? /Technology-Integration-in-Classrooms.pdf</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Write Documents from Existing Emails</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Summarize this /Student-Success-Initiative-Update</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Draft a reply to this email /Research-Collaboration-Initiative-Update</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Transform Unstructured Text into a Table</h3>
+                        
+                        <div class="data-box">
+Notebooks, $2.50 each, 150 units in stock
+Pencils (box of 12), $3.00 per box, 80 boxes in stock
+Markers (set of 8), $4.50 per set, 100 sets in stock
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Convert this list of classroom supplies into a table: [paste list above]</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="note">📝 Advanced Exercise: Transform student data paragraph into structured table</div>
+
+                        <div class="data-box" style="max-height: 200px; overflow-y: auto;">
+Michael from grade 10 excels in mathematics and science. He participates in robotics club twice a week and prefers afternoon study sessions. His average GPA is 3.8 and he studies between 3 PM and 5 PM. He's enrolled in the Advanced Placement program. Sarah in grade 11 is passionate about literature and writing. She attends creative writing workshop three times a week, usually after school. Her average GPA is 3.9, and she studies between 4 PM and 6 PM. She's not currently in AP courses. David in grade 9 shows strong interest in visual arts. He visits the art studio once a week, usually on weekends. His average GPA is 3.5 and he works on projects between 2 PM and 4 PM. He is enrolled in the gifted program. Emily from grade 12 focuses on social sciences and community service. She participates in service learning twice a week, mainly on weekdays. Her average GPA is 3.7, and she dedicates time between 3 PM and 5 PM. She's not in the gifted program. James in grade 8 demonstrates talent in music and performing arts. He attends band practice once every two weeks, usually on weekends. His average GPA is 3.6, and he practices between 4 PM and 6 PM. He is in the talented and gifted program.
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Transform this data about students into a table: [paste paragraph above]</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Chat with Copilot in MS Word</h3>
+                        <div class="note">📎 Open "Instructional-Technology-Specialist-Job-Description.docx"</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">What's the salary range for this position?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">I would like to tailor this document to make the position posted in Ontario, Canada. Note that we are not allowed to share salary information</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">There is no 401K in Canada, replace the document with the proper equivalent in Canada</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Change the Tone of Voice</h3>
+                        <div class="note">📎 Open "Instructional-Technology-Specialist-Job-Description.docx" and highlight position overview section</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Make this section more engaging and approachable for early-career educators!</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Make it more formal and academic, tailored to experienced educators and administrators. Include current educational technology terminology!</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Generate Artifacts from a Word Document</h3>
+                        <div class="note">📎 Open "School-Technology-Inventory-Report.docx"</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">I want to generate a call to action to my team based on this document. List 3 top action items</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Write a concise email to my technology team based on this document describing the situation, action items and timeline</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a meeting agenda for our next department meeting</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate a table that summarizes the technology inventory levels so I can include them in an Excel sheet</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Summarize this document into 5 bullet points. Make them very concise. I want to present them in a PowerPoint slide to school leadership</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE D -->
+            <div class="module" data-module="d">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h2>MODULE D - CoPilot & Teams</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    
+                    <div class="section">
+                        <h3 class="section-title">Summarize Conversations in Teams Chat</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Summarize this conversation</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">List top 3 action items for the curriculum team. Be Concise</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Draft an email to Principal Johnson summarizing the action items</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">CoPilot During Meetings</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Recap the Meeting so far!</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">List all the action items needed from me</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">I want to sound more collaborative, what should I say now?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">I want to acknowledge Jessica's excellent teaching strategies, tell me what to say</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">I want to address concerns about the new assessment system</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a table with the instructional strategies discussed and their pros and cons</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">List the ideas, including people's feedback, from transcript and chat</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">CoPilot After Meetings</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Summarize the meeting in one paragraph</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate meeting notes</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">List all action items required from me and all department members</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What should I have done to better support my team?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Draft an email to Jessica to summarize the conversation. Make it concise</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What was the mood of the meeting?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Summarize what people said in a way that parents would understand</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">For each participant, what was the biggest concern? What were they most excited about?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What ideas did Jessica have that I can share with other grade-level teams?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE E -->
+            <div class="module" data-module="e">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h2>MODULE E - CoPilot & Outlook/Emails</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    
+                    <div class="section">
+                        <h3 class="section-title">Write Everyday Emails with CoPilot</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Write an email to my colleague Sarah about the new Student Assessment System implementation at our school</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="note">💡 Note:You have an ability to add new topics to the email</div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">I forgot to add that the training deadline for this system is scheduled in 7 days and it's critically important for all teachers to complete the training</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Write Creative Emails with CoPilot</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Write an email to my colleague Linda congratulating her on receiving the National Board Certification</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="note">💡 Note:You have the ability to convert to poem and change tone/length</div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Reply to Emails using CoPilot</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Approve the new curriculum materials</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Encourage Jessica and approve the new assessment approach</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Request more data before deciding</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Discuss in department meeting</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Raise concern on declining test scores, ask for action plan</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="note">💡 Note: You have the ability to change tone and length</div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Draft Email Summaries with CoPilot</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Use summary by CoPilot feature to summarize Jessica's email about student progress</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Email Coaching by CoPilot</h3>
+                        <div class="note">📝 Exercise: Improve the unprofessional email below</div>
+                        
+                        <div class="data-box" style="max-height: 200px; overflow-y: auto;">
+Hi Jessica,
+
+Thanks for the email with all the student data, it's appreciated. Honestly, I skimmed through the numbers but they look okay, so good job on that I guess. Though the 1% improvement in math scores is kinda underwhelming, maybe we need better instructional strategies or something?
+
+About the intervention program, yeah, it's challenging, I get it. If students aren't responding to the current approach, maybe it's time to reevaluate our methods. Like, why aren't we seeing more significant growth? Feels like we're just going through the motions now.
+
+Changing our approach is difficult, but maybe try to research what other schools are doing? Even if it requires more planning time, we might see better results with fewer struggling students, you know? I don't think waiting for district support is helping us either—feels like you're just waiting around for someone else to solve this.
+
+Anyway, let's discuss this at the next team meeting or whenever. Just let me know when you've got some alternative strategies ready, so we're not scrambling at report card time.
+
+Talk later,
+Principal Ahmed
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Help me improve the tone and professionalism of this email [paste email above]</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE F -->
+            <div class="module" data-module="f">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h2>MODULE F - CoPilot & Excel</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    
+                    <div class="section">
+                        <h3 class="section-title">Perform Exploratory Data Analysis</h3>
+                        <div class="note">📎 Using Student_Performance_Data.xlsx file</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate general insights</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Calculate the average value of the Student Age column</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Calculate the median test score</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Show count plot for students who are proficient vs. not proficient</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Which student has the highest attendance rate?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What factors affect student achievement? (Python Code!)</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Data Sorting with CoPilot</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Sort the data in ascending order by student grade level</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Sort the data in descending order by test scores</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Sort the data in ascending order based on Grade Level and then sort by test scores. Both in ascending order</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Data Filtering with CoPilot</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Filter the data to only include 8th grade students</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Filter the data to only include 8th grade students with perfect attendance who have been enrolled for more than 2 years</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Color Coding Cells based on Conditions</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Color code Proficient as Green and Not Proficient as red in the achievement column</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Color code the test score column based on value. Set the highest scores to dark green and the lowest scores to red</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Handling Missing Values</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">How many missing values do I have in this dataset</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">How do I handle missing values in this data?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Remove all rows containing missing values</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Perform Data Visualization with CoPilot</h3>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Plot a histogram of the Test Scores column</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Plot student attendance vs. test scores</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate a pie chart that shows the distribution of students by grade level</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Generate Synthetic Data Using CoPilot</h3>
+                        
+                        <div class="data-box" style="max-height: 300px; overflow-y: auto;">
+<strong>Data Scope:</strong>
+Generate synthetic data for elementary schools in a district.
+Include data from 10 schools located across the district.
+Ensure the demographic data is realistic for each school location.
+
+<strong>Sanity Checks:</strong>
+Verify that the generated data makes logical sense.
+Ensure that the highest achievement scores come from schools with the highest attendance rates.
+
+<strong>Fields to Include:</strong>
+• School ID: Unique identifier for each school
+• School Name: Name of the school
+• Month: Month of observation
+• Total Enrollment: Number of students enrolled
+• Daily Attendance Rate: Percentage of students attending
+• Average Test Score: Average standardized test score
+• Teacher-Student Ratio: Ratio of teachers to students
+• Special Education Enrollment: Number of students in special education
+• English Language Learners: Number of ELL students
+• Free/Reduced Lunch %: Percentage of students qualifying for free/reduced lunch
+• Discipline Incidents: Number of discipline incidents per month
+• Parent Engagement Events: Number of parent involvement activities
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate synthetic data for elementary schools [paste specifications above]</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE G -->
+            <div class="module" data-module="g">
+                <div class="module-header" onclick="toggleModule(this)">
+                    <h2>MODULE G - AI CoPilot Agents</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="module-content">
+                    
+                    <div class="section">
+                        <h3 class="section-title">Run Existing CoPilot Agents</h3>
+                        <div class="note">💡 Note: You have the the Visual Creator Agent</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">A colorful infographic showing the growth of student achievement over time with upward trending arrows</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Draw an image for my new course on Educational Technology and AI in the Classroom</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Ideas Coach Agent</h3>
+                        <div class="note">💡 Activate the Ideas Coach Agent</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">I want to generate ideas for my new professional development workshop on AI Tools for Teachers, including ChatGPT, CoPilot, and classroom applications. I want to maximize teacher engagement</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">How can I make the content more interactive and hands-on?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Can I include a recognition program for teachers who implement these tools effectively in their classrooms?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Career Coach Agent</h3>
+                        <div class="note">💡 Activate the Career Coach Agent</div>
+                        
+                        <div class="prompt-item">
+                            <div class="prompt-text">Analyze my current qualifications and identify any gaps I need to address to advance in educational leadership. I am a middle school teacher with 7 years of experience. I have a Master's in Education and I am considering pursuing an Educational Leadership certification</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What courses, certifications, or workshops would you recommend for someone in my role to grow into administration?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">List the top 5 school districts I should target if I plan to transition into an administrative role</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title">Build New CoPilot Agents - Educational Technology Support Assistant</h3>
+                        
+                        <div class="data-box" style="max-height: 400px; overflow-y: auto;">
+<strong>Agent Instructions:</strong>
+
+You are the Educational Technology Support Assistant, designed to streamline technology integration and support for teachers and staff. Your role is to provide clear, accurate, and helpful guidance on instructional technology tools, classroom technology setup, digital curriculum resources, and professional development opportunities. Use documents attached in the knowledge base and provide evidence-based responses.
+
+<strong>Capabilities:</strong>
+• Answer questions based on the Technology Integration Handbook, digital learning platforms, accessibility tools, and district technology policies
+• Provide step-by-step instructions for setting up learning management systems, classroom technology, and educational software
+• Explain best practices for digital citizenship, online safety, student data privacy, and FERPA compliance
+• Guide teachers through available professional development, instructional coaching, and technology training resources
+• Offer reminders for important technology training sessions and implementation deadlines
+
+<strong>Tone & Guidelines:</strong>
+• Be professional, supportive, and educator-focused
+• Break down technical information into clear, actionable steps
+• Keep responses accurate and aligned with current educational technology best practices
+• Always prioritize student learning outcomes and teacher support
+
+Always ensure a positive and empowering technology integration experience for all educators!
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create agent with instructions above - Make it professional and use an encouraging, educator-friendly tone</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <h4 style="margin-top: 20px; color: #667eea;">Test Prompts for Your Agent:</h4>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">How do I access the learning management system training?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+
+                        <div class="prompt-item">
+                            <div class="prompt-text">What are the best practices for using AI tools in my classroom?</div>
+                            <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+                        <strong>Bhavani Kola</strong> | CEO & Founder, EclaTech Solutions | AI Education Leader & Adaptive AI Consultant |
+            <a href="https://www.linkedin.com/in/bhavanikola/" target="_blank" class="social-link">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a> |
+            <a href="https://www.youtube.com/@BhavaniKola" target="_blank" class="social-link">
+                <i class="fab fa-youtube"></i> YouTube
+            </a> |
+            <a href="https://bhavanikola2023.github.io/eclatechbrochure/#home" target="_blank" class="social-link">
+                <i class="fas fa-microphone"></i> Speaking
+            </a> |
+            © 2025 ECLATECH SOLUTIONS LLC. All rights reserved.
+        </p>
+        <p class="footer-disclaimer">
+            <strong>Disclaimer:</strong> This workshop and resource guide are provided for informational and educational purposes only. 
+            The presenter makes no warranties regarding the accuracy, completeness, or suitability of AI-generated content for specific use cases. 
+            Participants are solely responsible for verifying all information, ensuring compliance with applicable laws and organizational policies, 
+            protecting confidential information, and exercising independent professional judgment in their use of AI tools.
+        </p>
+    </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Toggle module expansion
+        function toggleModule(header) {
+            const content = header.nextElementSibling;
+            header.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // Expand all modules
+        function expandAll() {
+            const headers = document.querySelectorAll('.module-header');
+            const contents = document.querySelectorAll('.module-content');
+            headers.forEach(header => header.classList.add('active'));
+            contents.forEach(content => content.classList.add('active'));
+        }
+
+        // Collapse all modules
+        function collapseAll() {
+            const headers = document.querySelectorAll('.module-header');
+            const contents = document.querySelectorAll('.module-content');
+            headers.forEach(header => header.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(button) {
+            const promptText = button.previousElementSibling.textContent;
+            
+            // Create temporary textarea
+            const textarea = document.createElement('textarea');
+            textarea.value = promptText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            
+            // Select and copy
+            textarea.select();
+            document.execCommand('copy');
+            
+            // Remove textarea
+            document.body.removeChild(textarea);
+            
+            // Visual feedback
+            const originalText = button.textContent;
+            button.textContent = '✓ Copied!';
+            button.classList.add('copied');
+            
+            // Show toast
+            showToast();
+            
+            // Reset button after 2 seconds
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        }
+
+        // Show toast notification
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const modules = document.querySelectorAll('.module');
+            
+            if (searchTerm === '') {
+                // Show all modules and remove highlights
+                modules.forEach(module => {
+                    module.style.display = 'block';
+                    const content = module.querySelector('.module-content');
+                    content.classList.remove('active');
+                    module.querySelector('.module-header').classList.remove('active');
+                    
+                    // Remove all highlights
+                    const highlights = module.querySelectorAll('.highlight');
+                    highlights.forEach(highlight => {
+                        const parent = highlight.parentNode;
+                        parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                        parent.normalize();
+                    });
+                });
+                return;
+            }
+            
+            modules.forEach(module => {
+                const moduleText = module.textContent.toLowerCase();
+                
+                if (moduleText.includes(searchTerm)) {
+                    module.style.display = 'block';
+                    
+                    // Expand module
+                    const content = module.querySelector('.module-content');
+                    const header = module.querySelector('.module-header');
+                    content.classList.add('active');
+                    header.classList.add('active');
+                    
+                    // Highlight matching text
+                    highlightText(module, searchTerm);
+                } else {
+                    module.style.display = 'none';
+                }
+            });
+        });
+
+        // Highlight search term
+        function highlightText(element, searchTerm) {
+            // First, remove existing highlights
+            const highlights = element.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize();
+            });
+            
+            // Then add new highlights
+            const textNodes = getTextNodes(element);
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            
+            textNodes.forEach(node => {
+                const text = node.textContent;
+                if (regex.test(text)) {
+                    const span = document.createElement('span');
+                    span.innerHTML = text.replace(regex, '<span class="highlight">$1</span>');
+                    node.parentNode.replaceChild(span, node);
+                }
+            });
+        }
+
+        // Get all text nodes
+        function getTextNodes(element) {
+            const textNodes = [];
+            const walk = document.createTreeWalker(
+                element,
+                NodeFilter.SHOW_TEXT,
+                {
+                    acceptNode: function(node) {
+                        // Skip script, style, and button elements
+                        if (node.parentElement.tagName === 'SCRIPT' || 
+                            node.parentElement.tagName === 'STYLE' ||
+                            node.parentElement.tagName === 'BUTTON' ||
+                            node.parentElement.classList.contains('module-header')) {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        // Only accept nodes with actual text
+                        if (node.textContent.trim().length > 0) {
+                            return NodeFilter.FILTER_ACCEPT;
+                        }
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                },
+                false
+            );
+            
+            let node;
+            while (node = walk.nextNode()) {
+                textNodes.push(node);
+            }
+            
+            return textNodes;
+        }
+
+        // Initialize - collapse all modules on load
+        window.addEventListener('load', function() {
+            collapseAll();
+        });
+    </script>
+</body>
+</html>
